@@ -1,5 +1,5 @@
 一、简单题
 1、Mybatis动态sql是做什么的？都有哪些动态sql？简述一下动态sql的执行原理？
 答：动态sql是在当业务逻辑较复杂时，编写的sql可以动态执行某些条件语句，将sql语句的优化在代码层执行，提高访问数据库的性能。
-  有六种动态sql标签:if,where,foreach,trim,set,choose。
-  执行原理：通过XMLMapperBuilder解析mapper映射文件，获取到mapper文件节点
+  有六种动态sql标签:if,where,foreach,trim,set,choose,when,otherwise,bing。
+  执行原理：所有mapper映射文件存储在mappedStatements中，XMLScriptBuilder会解析mapper文件中Sql语句的的子节点，通过parseDynamicTags方法解析sql语句，当解析到子节点的类型是Node.ELEMENT_NODE时，创建对应的NodeHandler对象，并将isDynamic标记为true，封装到MixedSqlNode对象中，再封装到sqlSource的实体对象DynamicSqlSource中，交予Configuration中的mapperedStatements管理。当调用到对应的MappedStatement时，在已经排序好参数的parameterMappings中获取参数，按照顺序将占位符替换，形成完整的Sql语句执行。
