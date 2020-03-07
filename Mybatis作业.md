@@ -31,7 +31,7 @@
 
 答：一级缓存存放在SqlSession对象中执行器里的PerpetualCache对象中，基于HashMap存储；范围是一次SqlSession会话中；失效场景：1）若SqlSession会话结束或调用close()方法，则释放PerpetualCache对象一级缓存也将不可用；2）SqlSeesion调用clearCache()或执行update(增删改)操作，会清空一级缓存中的数据，PerpetualCache对象仍可继续使用。
 
-二级缓存存储的数据，和地址无关；二级缓存是基于mapper文件的namespace存储的，作用范围为SqlSessionFactory层面，默认是关闭的，需配置开启二级缓存，且需要存储的实体对象实现序列化；失效场景：1)若第一次SqlSession查询后未执行close()方法时，因还未向二级缓存中写入，则二级缓存中没有数据；2)查询执行update(增删改)操作，会清空二级缓存中的数据。
+二级缓存存储的数据，和地址无关；二级缓存是基于mapper文件的namespace存储的，作用范围为SqlSessionFactory层面，默认是关闭的，需配置开启二级缓存，且需要存储的实体对象实现序列化；失效场景：1)若第一次SqlSession查询后未执行close()或commit()方法时，因还未向二级缓存中写入，则二级缓存中没有数据；2)查询执行update(增删改)操作，会清空二级缓存中的数据。
 
 
 5、简述Mybatis的插件运行原理，以及如何编写一个插件？
