@@ -25,4 +25,4 @@
 
 5、简述Mybatis的插件运行原理，以及如何编写一个插件？
 
-答：
+答：在Mybatis四大核心组件Executor，StatementHandler，ParameterHandler，ResultSetHandler处，提供了插件扩展机制，插件可以对这四大核心组件对象进行拦截，已达到增强核心对象功能的目的，Mybatis插件本质就是拦截器
